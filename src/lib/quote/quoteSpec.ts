@@ -456,7 +456,7 @@ export const MAX_LEN: Record<string, number> = {
 // SIC / NAICS are NOT required: the agency assigns them from the trade (josh-sms work order 2026-11-17-076,
 // "Do NOT ask SIC/NAICS"); they stay on the form as optional "if known" fields and are format-checked when filled.
 // desiredExpirationDate is NOT required: it defaults to 12 months after the start date (form + server route).
-const ALWAYS_REQUIRED = [
+export const ALWAYS_REQUIRED = [
   'firstName','lastName','businessName','entityType','businessStartDate',
   'address','city','state','zip','phone','email',
   'physicalAddress','physicalCity','physicalState','physicalZip','locationDescription',

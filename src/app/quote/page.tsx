@@ -105,9 +105,14 @@ export default function QuotePage() {
               </div>
 
               <div className="lg:col-span-2">
-                <FadeIn>
-                  <div className="rounded-3xl bg-white border border-adobe shadow-card p-7 md:p-9">
-                    <QuoteForm
+                {/* No FadeIn around the form (joshmac 2026-12-23, found rigging the partial-save
+                    port): FadeIn swaps its root node after hydration (div -> motion.div), which
+                    REMOUNTS the whole form subtree. Mount one saves the preselected default into
+                    the device draft; mount two mistakes it for a previous visit and shows the
+                    resume prompt, and autosave stays off on that instance so typed answers are
+                    never saved. Roofing renders its quote form bare for the same reason. */}
+                <div className="rounded-3xl bg-white border border-adobe shadow-card p-7 md:p-9">
+                  <QuoteForm
                       formName="quote"
                       tradeName="Remediation"
                       endpoint={WEBHOOK_URL}
@@ -128,7 +133,6 @@ export default function QuotePage() {
                       }}
                     />
                   </div>
-                </FadeIn>
               </div>
             </div>
           </div>
