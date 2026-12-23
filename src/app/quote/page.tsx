@@ -115,6 +115,7 @@ export default function QuotePage() {
                   <QuoteForm
                       formName="quote"
                       tradeName="Remediation"
+                      errorMessage={COPY.quote.errorMessage}
                       endpoint={WEBHOOK_URL}
                       format="json"
                       netlifyFallback="/__forms.html"
