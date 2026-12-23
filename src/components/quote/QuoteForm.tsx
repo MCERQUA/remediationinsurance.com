@@ -507,9 +507,12 @@ export function QuoteForm(props: QuoteFormProps) {
       if (json) {
         let captured = false
         try {
-          const res = await fetch(props.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+          // josh-sms 140: a hung webhook must not hang the submit - abort after 15s and
+          // take the fallback. The abort rejects this fetch, the catch below falls through.
+          const signal = typeof AbortSignal !== 'undefined' && 'timeout' in AbortSignal ? AbortSignal.timeout(15000) : undefined
+          const res = await fetch(props.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal })
           if (res.ok) { const j = await res.json().catch(() => null); if (j && j.ok === true && j.stored !== false) captured = true }
-        } catch { /* network failure: fall through to the fallback */ }
+        } catch { /* network failure or abort: fall through to the fallback */ }
         if (!captured) {
           if (!props.netlifyFallback) throw new Error('not stored')
           const r = await urlenc(props.netlifyFallback, payload)
